@@ -1,8 +1,8 @@
 import { ProjectCard } from "@/components/cards/project-card";
-import { memberData, officerData, pastProjectsData } from "@/data";
+import { fetchSheetData, pastProjectsData } from "@/data";
 import { convertLinksToObjects } from "@/lib/utils";
 import type { MemberCardItem, TeamCardItem } from "@/types";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import TeamCard from "./cards/team-card";
 import MemberCard from "./cards/member-card";
 
@@ -19,11 +19,25 @@ export const PastProjectsGrid = () => {
 };
 
 export const LeadershipTeamGrid = () => {
+  const [officers, setOfficers] = useState<TeamCardItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchSheetData().then((data) => {
+      if (active && data) {
+        setOfficers(data.officers);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
       <div className="container -mx-3 my-6">
         <ul className="flex gap-8 w-full justify-center flex-wrap">
-          {officerData.map(
+          {officers.map(
             ({
               name,
               role,
@@ -63,11 +77,25 @@ export const LeadershipTeamGrid = () => {
 };
 
 export const MemberGrid = () => {
+  const [members, setMembers] = useState<MemberCardItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchSheetData().then((data) => {
+      if (active && data) {
+        setMembers(data.members);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
       <div className="container flex justify-center lg:w-[55%]">
         <ul className="flex gap-2 w-full justify-center flex-wrap">
-          {memberData.map(
+          {members.map(
             ({
               name,
               image,

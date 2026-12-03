@@ -46,7 +46,7 @@ export default function TeamCard({
       <CardContent className="flex flex-col justify-center mx-auto text-md text-center">
         <CardTitle className="text-xl font-medium">{name}</CardTitle>
 
-        <CardDescription className="text-orange-600 font-sans text-sm">
+        <CardDescription className="text-[#D73F09] font-sans text-sm">
           {role}
         </CardDescription>
       </CardContent>

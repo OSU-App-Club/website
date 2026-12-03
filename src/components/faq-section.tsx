@@ -4,8 +4,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { fetchSheetData, type ClubInfoData } from "@/data";
+import { useEffect, useState } from "react";
 
-const faqData = [
+const baseFaqData = [
   {
     id: "item-1",
     question: "What exactly does the club do?",
@@ -22,7 +24,7 @@ const faqData = [
     id: "item-2",
     question: "When are the club meetings?",
     answer:
-      "We meet once a week on Wednesdays at 6:00 PM. The location of the meeting is both on Zoom, and in person at OSU's very own Bexell Hall Room 207.",
+      "We meet once a week on Wednesdays at 6:00 PM. The location of the meeting is both on Zoom, and in person at OSU.",
   },
   {
     id: "item-3",
@@ -39,6 +41,38 @@ const faqData = [
 ];
 
 export default function FaqSection() {
+  const [clubInfo, setClubInfo] = useState<ClubInfoData>({});
+
+  useEffect(() => {
+    let active = true;
+    fetchSheetData().then((data) => {
+      if (active && data) {
+        setClubInfo(data.clubInfo);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const faqData = baseFaqData.map((item) => {
+    if (
+      item.id === "item-2" &&
+      (clubInfo.meetingTime?.display || clubInfo.meetingLocation?.display)
+    ) {
+      const time = clubInfo.meetingTime?.display;
+      const location = clubInfo.meetingLocation?.display;
+      const answer =
+        time && location
+          ? `We meet once a week on ${time} in ${location}.`
+          : time
+            ? `We meet once a week on ${time}.`
+            : `We meet in ${location}.`;
+      return { ...item, answer };
+    }
+    return item;
+  });
+
   return (
     <Accordion type="single" collapsible className="w-full">
       {faqData.map((faqItem) => (

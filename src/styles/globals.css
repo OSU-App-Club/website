@@ -130,7 +130,7 @@
     @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-4;
   }
 
-  .callout > * {
+  .callout>* {
     @apply my-0 !important;
   }
 
@@ -142,7 +142,7 @@
   }
 
   /* MdxComponent: For <code></code> with no parent <pre></pre> */
-  :not(pre) > code {
+  :not(pre)>code {
     @apply relative rounded border px-[0.3rem] py-[0.2rem] font-mono text-sm bg-background text-foreground;
   }
 }
@@ -156,11 +156,7 @@
 }
 
 .text-gradient_blaze-orange {
-  background: linear-gradient(
-    90deg,
-    rgb(245 63 9 / 0.8) 0%,
-    rgb(251 110 59 / 0.9) 100%
-  );
+  background: #d73f09;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

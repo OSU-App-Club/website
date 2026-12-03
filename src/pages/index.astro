@@ -1,6 +1,5 @@
 ---
 import { MemberGrid, PastProjectsGrid } from "@/components/grids";
-import Spotlight from "@/components/ui/Spotlight";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import MainLayout from "@/layouts/main-layout.astro";
@@ -8,7 +7,7 @@ import { cn } from "@/lib/utils";
 import Icon from "astro-icon";
 import { Image } from "astro:assets";
 import teamImage from "/public/team-pic.jpg";
-const iconColor = "#D8532A";
+const iconColor = "#D73F09";
 const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 ---
 
@@ -51,7 +50,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 						buttonVariants({ size: "lg" }),
 						"px-4 bg-[#5865F2] text-white hover:bg-[#4752C4] hover:text-white"
 					)}>
-					<Icon name="ic:baseline-discord" class="mr-2 size-5" />
+					<Icon name="discord" class="mr-2 size-5" />
 					Discord
 				</a>
 				<a
@@ -80,7 +79,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 
     <section
 		id="member-grid"
-		class="container space-y-12 py-8 md:py-12 lg:py-24">
+		class="container space-y-12 py-8 md:py-12">
 		<div
 			class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center my-10">
 			<h2
@@ -98,7 +97,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 
 	<section
 		id="what-we-do"
-		class="container space-y-6 bg-slate-50 py-8 dark:bg-transparent md:py-12 lg:py-24">
+		class="container space-y-6 bg-slate-50 py-8 dark:bg-transparent md:py-12">
 		<div
 			class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
 			<h2
@@ -119,7 +118,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="carbon:construction"
+						name="construction"
 						class="self-start mb-3 scale-75"
 						color={iconColor}
 					/>
@@ -137,7 +136,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="uil:react"
+						name="react"
 						class="self-start mb-3"
 						color={iconColor}
 					/>
@@ -155,7 +154,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="grommet-icons:workshop"
+						name="workshop"
 						class="self-start mb-3 scale-75"
 						color={iconColor}
 					/>
@@ -173,7 +172,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="iconoir:github"
+						name="iconoir-github"
 						class="self-start scale-75 mb-3"
 						color={iconColor}
 					/>
@@ -191,7 +190,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="clarity:group-line"
+						name="group-line"
 						class="self-start mb-3"
 						color={iconColor}
 					/>
@@ -209,7 +208,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 				<div
 					class="flex h-[180px] flex-col justify-between rounded-md p-5">
 					<Icon
-						name="carbon:growth"
+						name="growth"
 						class="self-start mb-3"
 						color={iconColor}
 					/>
@@ -232,7 +231,7 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 		</div>
 	</section>
 
-	<section
+	{/* <section
 		id="past-projects"
 		class="container space-y-12 py-8 md:py-12 lg:py-24">
 		<div
@@ -248,18 +247,13 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 			</p>
 		</div>
 		<PastProjectsGrid client:visible />
-	</section>
+	</section> */}
 
-	<section id="join" class="container py-8 h-screen">
+	<section id="join" class="container py-8 md:py-12">
 		<div
-			class="h-full w-full flex items-center justify-center antialiased relative overflow-hidden text-center">
-			<Spotlight
-				className="hidden md:block left-0 md:left-60 bottom-0"
-				fill={iconColor}
-				client:only
-			/>
+			class="w-full flex items-center justify-center antialiased relative text-center">
 			<div
-				class="p-4 mx-auto relative z-10 w-full pt-20 md:pt-0 space-y-8 my-4">
+				class="p-4 mx-auto relative z-10 w-full space-y-8">
 				<h2
 					class="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
 					Join The Community
@@ -289,20 +283,20 @@ const teamImageCaption = `Club members during Jack Herrington Guest Lecture`;
 					<a
 						href="https://apps.ideal-logic.com/osusli"
 						target="_blank"
-						class="flex justify-center items-center space-x-2 md:space-x-4 bg-gradient-to-r from-[#F86A4A] to-[#F86B49] hover:from-[#F86B49]/70 hover:to-[#F86A4A]/70 text-white dark:text-black px-6 py-3 rounded-lg border-2 border-transparent md:w-96 w-64 mx-auto transition-all">
+						class="flex justify-center items-center space-x-2 md:space-x-4 bg-[#D73F09] hover:bg-[#D73F09]/80 text-white px-6 py-3 rounded-lg border-2 border-transparent md:w-96 w-64 mx-auto transition-all">
 						<span class="text-sm font-bold"
 							>Sign Up for Membership</span
 						>
-						<Icon name="carbon:arrow-up-right" class="size-5" />
+						<Icon name="arrow-up-right" class="size-5" />
 					</a>
 					<a
 						href="https://discord.gg/fJpwFbKDMz"
 						target="_blank"
-						class="flex justify-center items-center space-x-2 md:space-x-4 bg-gradient-to-r from-[#F86A4A] to-[#F86B49] hover:from-[#F86B49]/70 hover:to-[#F86A4A]/70 text-white dark:text-black px-6 py-3 rounded-lg border-2 border-transparent md:w-96 w-64 mx-auto transition-all">
+						class="flex justify-center items-center space-x-2 md:space-x-4 bg-[#5865F2] hover:bg-[#4752C4] text-white px-6 py-3 rounded-lg border-2 border-transparent md:w-96 w-64 mx-auto transition-all">
 						<span class="text-sm font-bold"
 							>Join our Discord Server</span
 						>
-						<Icon name="carbon:arrow-up-right" class="size-5" />
+						<Icon name="arrow-up-right" class="size-5" />
 					</a>
 				</div>
 			</div>

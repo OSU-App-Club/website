@@ -35,10 +35,17 @@ const { className } = Astro.props;
 
     <!-- logo mobile center -->
     <div
-      class="absolute top-1/2 left-1/2 -translate-x-4 -translate-y-4 md:hidden"
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden"
     >
-      <a href="/" aria-label="OSU App Club Home Page">
-        <Beaver class="size-8" />
+      <a
+        href="/"
+        aria-label="OSU App Club Home Page"
+        class="flex items-center gap-2 whitespace-nowrap"
+      >
+        <Beaver class="size-7 sm:size-8 shrink-0" />
+        <span class="text-sm sm:text-base font-bold">
+          {siteConfig.displayName}
+        </span>
       </a>
     </div>
 

@@ -1,5 +1,6 @@
 ---
 const props = Astro.props;
+const gradientId = `phoneGradientBeaver-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
 <svg
@@ -11,7 +12,7 @@ const props = Astro.props;
 >
   <rect width="256" height="256" rx="48" fill="#1B222C" />
   <defs>
-    <linearGradient id="phoneGradientBeaver" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFB057" />
       <stop offset="50%" stop-color="#FF7A63" />
       <stop offset="100%" stop-color="#FF5277" />
@@ -26,7 +27,7 @@ const props = Astro.props;
     height="196"
     rx="24"
     fill="none"
-    stroke="url(#phoneGradientBeaver)"
+    stroke={`url(#${gradientId})`}
     stroke-width="11"
   />
 

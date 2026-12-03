@@ -51,7 +51,7 @@ const BiographyDialog: React.FC<BiographyDialogProps> = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <h1 className="w-full h-full cursor-pointer hover:text-orange-600 hover:underline text-center">
+        <h1 className="w-full h-full cursor-pointer hover:text-[#D73F09] hover:underline text-center">
           Read {officer.name.split(" ")[0]}'s Bio
         </h1>
       </DialogTrigger>
@@ -106,7 +106,7 @@ export const MemberBiographyDialog: React.FC<MemberBiographyDialogProps> = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <h3 className="w-full h-full cursor-pointer text-md hover:text-orange-600 text-center">
+        <h3 className="w-full h-full cursor-pointer text-md hover:text-[#D73F09] text-center">
           View Bio
         </h3>
       </DialogTrigger>
@@ -159,7 +159,7 @@ export const ProjectDialog: React.FC<ProjectCardItem> = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <h1 className="w-full h-full cursor-pointer hover:text-orange-600 hover:underline text-center">
+        <h1 className="w-full h-full cursor-pointer hover:text-[#D73F09] hover:underline text-center">
           Learn more about {title}
         </h1>
       </DialogTrigger>
@@ -209,7 +209,7 @@ export const ProjectDialog: React.FC<ProjectCardItem> = ({
                     href={github}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-orange-600"
+                    className="hover:text-[#D73F09]"
                   >
                     <GithubIcon className="w-6 h-6" />
                   </a>
@@ -226,7 +226,7 @@ export const ProjectDialog: React.FC<ProjectCardItem> = ({
                     href={live}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-orange-600"
+                    className="hover:text-[#D73F09]"
                   >
                     <ArrowRightIcon className="w-6 h-6" />
                   </a>
